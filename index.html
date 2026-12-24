@@ -90,13 +90,23 @@ footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;b
 }
 @media(max-width:600px){section{padding:74px 0}.card,.s6,.s8{grid-column:1/-1}.card.half{grid-column:span 6;padding:20px}.num{font-size:48px}h1 .x{-webkit-text-stroke-width:1px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+
+.care-panel{margin-top:24px;padding:clamp(24px,4vw,42px);border-radius:28px;background:linear-gradient(125deg,#0b1630 0%,#172b55 72%,#21396a 100%);color:#fff;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden}
+.care-panel:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(216,255,92,.2);border-radius:50%;right:8%;top:-130px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02);pointer-events:none}
+.care-panel .care-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.care-panel h3{font-size:clamp(24px,3vw,36px);line-height:1.12;letter-spacing:-.04em;margin:10px 0}
+.care-panel p{max-width:650px;color:#c9d3ea;font-size:13px}
+.care-btn{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:99px;background:var(--or);color:#fff;font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 12px 28px rgba(255,106,26,.22);transition:transform .2s,box-shadow .2s}
+.care-btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(255,106,26,.3)}
+@media(max-width:700px){.care-panel{grid-template-columns:1fr}.care-btn{justify-self:start;white-space:normal}}
+
 .lead-row .card{grid-column:auto}.card.half{grid-column:span 3}.card.half.s6{grid-column:span 6}.dark .c-n{background:#1b2f60;border-color:#2c4584}@media(max-width:900px){.card.half{grid-column:span 6}}@media(max-width:900px){.steps .card{grid-column:span 6!important}}@media(max-width:600px){.steps .card{grid-column:1/-1!important}}</style>
 </head>
 <body>
 <div id="bar"></div>
 <header class="nav"><div class="wrap">
 <a class="brand" href="#home">CIKOKO <i>BERGERAK</i></a>
-<nav id="links"><a href="#profil">Profil</a><a href="#struktur">Struktur</a><a href="#personel">Personel</a><a href="#layanan">Layanan</a><a href="#lapor">Lapor</a><a href="#galeri">Galeri</a><a class="cta" href="#kontak">Terhubung ↗</a></nav>
+<nav id="links"><a href="#profil">Profil</a><a href="#struktur">Struktur</a><a href="#personel">Personel</a><a href="#layanan">Layanan</a><a href="#lapor">Lapor</a><a href="#galeri">Galeri</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScRB786nqgkUTy8dViBeMjzlUxX7XtGIXmf7nWrtqVtW7ccOQ/viewform" target="_blank" rel="noopener noreferrer">CIKOKO CARE ↗</a><a class="cta" href="#kontak">Terhubung ↗</a></nav>
 <button id="menu" aria-label="Buka navigasi">☰</button></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap">
@@ -133,7 +143,16 @@ footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;b
 <div class="grid"><article class="card rv lift s6 c-n"><span class="ico">🛣️</span><h3>Jalan &amp; Gang</h3><p>Penanganan cepat pada prasarana jalan dan gang lingkungan yang dilalui warga setiap hari.</p><ul><li>Jalan berlubang</li><li>Kanstin dan trotoar rusak</li></ul></article><article class="card rv lift s6 c-o"><span class="ico">🌊</span><h3>Saluran Air</h3><p>Menjaga saluran tetap lancar agar air mengalir, terutama saat musim hujan.</p><ul><li>Membersihkan sampah dan endapan</li><li>Membantu mengurangi risiko genangan</li></ul></article><article class="card rv lift "><span class="ico">🌳</span><h3>Taman</h3><p>Merawat ruang hijau supaya tetap asri dan nyaman.</p><ul><li>Pemeliharaan tanaman</li><li>Kerapian area taman</li></ul></article><article class="card rv lift "><span class="ico">🧹</span><h3>Kebersihan</h3><p>Lingkungan bersih adalah wajah pertama sebuah wilayah.</p><ul><li>Menyapu dan mengangkut sampah</li><li>Membersihkan area publik</li></ul></article><article class="card rv lift "><span class="ico">💡</span><h3>Penerangan Jalan</h3><p>Mendukung lingkungan yang terang dan aman di malam hari.</p><ul><li>Penanganan sesuai kewenangan</li><li>Penerusan ke instansi terkait</li></ul></article></div></div></section>
 
 <section id="lapor"><div class="wrap"><header class="head rv"><span class="kicker"><b>05</b>Peran Warga</span><h2>Lihat masalah? Jangan cuma lewat.</h2><p>Lingkungan yang baik dijaga bersama. Ikuti empat langkah sederhana ini.</p></header>
-<div class="grid steps"><article class="card rv step" style="grid-column:span 3"><span class="num" style="color:var(--or)">1</span><h3>Lihat &amp; foto</h3><p>Temukan masalah seperti sampah menumpuk, saluran tersumbat, atau jalan berlubang. Ambil foto yang jelas.</p></article><article class="card rv step" style="grid-column:span 3"><span class="num" style="color:var(--or)">2</span><h3>Catat lokasinya</h3><p>Sertakan nama jalan, RT/RW, dan patokan terdekat agar petugas mudah menemukan titiknya.</p></article><article class="card rv step" style="grid-column:span 3"><span class="num" style="color:var(--or)">3</span><h3>Laporkan</h3><p>Gunakan aplikasi JAKI, kanal resmi Pemprov DKI Jakarta, atau datang ke Kantor Kelurahan Cikoko.</p></article><article class="card rv step" style="grid-column:span 3"><span class="num" style="color:var(--or)">4</span><h3>Pantau</h3><p>Cek perkembangan laporan Anda di kanal tempat Anda melapor.</p></article></div></div></section>
+<div class="grid steps"><article class="card rv step" style="grid-column:span 3"><span class="num" style="color:var(--or)">1</span><h3>Lihat &amp; foto</h3><p>Temukan masalah seperti sampah menumpuk, saluran tersumbat, atau jalan berlubang. Ambil foto yang jelas.</p></article><article class="card rv step" style="grid-column:span 3"><span class="num" style="color:var(--or)">2</span><h3>Catat lokasinya</h3><p>Sertakan nama jalan, RT/RW, dan patokan terdekat agar petugas mudah menemukan titiknya.</p></article><article class="card rv step" style="grid-column:span 3"><span class="num" style="color:var(--or)">3</span><h3>Laporkan</h3><p>Gunakan formulir CIKOKO CARE untuk menyampaikan aduan dan permintaan bantuan PPSU. Kanal resmi Pemprov DKI Jakarta tetap dapat digunakan.</p></article><article class="card rv step" style="grid-column:span 3"><span class="num" style="color:var(--or)">4</span><h3>Pantau</h3><p>Cek perkembangan laporan Anda di kanal tempat Anda melapor.</p></article></div>
+<div class="care-panel rv">
+  <div>
+    <span class="care-kicker">CIKOKO CARE · LAYANAN ADUAN PPSU</span>
+    <h3>Lihat masalah di lingkungan? Sampaikan lewat CIKOKO CARE.</h3>
+    <p>Isi formulir aduan dengan informasi lokasi dan uraian kondisi. Foto pendukung dapat disertakan jika tersedia. Laporan akan diterima untuk proses verifikasi petugas.</p>
+  </div>
+  <a class="care-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScRB786nqgkUTy8dViBeMjzlUxX7XtGIXmf7nWrtqVtW7ccOQ/viewform" target="_blank" rel="noopener noreferrer">Buka Form Aduan <span aria-hidden="true">↗</span></a>
+</div>
+</div></section>
 
 <section id="galeri" class="dark"><div class="wrap"><header class="head rv"><span class="kicker"><b>06</b>Aktivitas &amp; Galeri</span><h2>Cerita dari lapangan, segera hadir.</h2><p>Foto dan cerita kegiatan akan tampil setelah dikurasi dan mendapat persetujuan publikasi.</p></header>
 <div class="grid">
