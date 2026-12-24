@@ -296,6 +296,123 @@
     }
     .prototype-note { color: #ffb27e; }
 
+
+
+    /* PERSONNEL DIRECTORY */
+    .personnel-section { background: var(--paper); }
+    .personnel-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 14px; margin: 0 0 28px;
+    }
+    .personnel-stat {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 15px; padding: 20px 22px;
+    }
+    .personnel-stat strong {
+      display: block; color: var(--navy); font-size: 29px;
+      line-height: 1.2; letter-spacing: -1px;
+    }
+    .personnel-stat span {
+      display: block; margin-top: 5px; color: var(--muted);
+      font-size: 10px; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .personnel-toolbar {
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 16px; flex-wrap: wrap;
+      margin: 0 0 22px;
+    }
+    .personnel-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .personnel-tab {
+      border: 1px solid var(--line); background: var(--white);
+      color: #536176; border-radius: 9px; padding: 10px 15px;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+      transition: .2s;
+    }
+    .personnel-tab:hover { border-color: var(--orange); color: var(--orange); }
+    .personnel-tab.active {
+      background: var(--navy); border-color: var(--navy);
+      color: var(--white);
+    }
+    .personnel-search { position: relative; flex: 1 1 240px; max-width: 340px; }
+    .personnel-search input {
+      width: 100%; border: 1px solid var(--line);
+      background: var(--white); border-radius: 9px;
+      padding: 12px 14px 12px 40px; color: var(--ink);
+      font: inherit; font-size: 11px; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .personnel-search input:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(240,120,50,.10);
+    }
+    .personnel-search span {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%); color: var(--muted);
+      font-size: 16px; pointer-events: none;
+    }
+    .personnel-result {
+      color: var(--muted); font-size: 10px;
+      margin: -8px 0 16px;
+    }
+    .personnel-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .personnel-card {
+      min-width: 0; background: var(--white);
+      border: 1px solid var(--line); border-radius: 15px;
+      padding: 20px 15px; text-align: center;
+      transition: transform .22s, box-shadow .22s, border-color .22s;
+    }
+    .personnel-card:hover {
+      transform: translateY(-4px); box-shadow: var(--shadow);
+      border-color: rgba(240,120,50,.45);
+    }
+    .personnel-avatar {
+      width: 64px; height: 64px; margin: 0 auto 13px;
+      display: grid; place-items: center; border-radius: 50%;
+      background: linear-gradient(145deg, var(--navy), var(--navy-light));
+      border: 3px solid #fff0e7; color: var(--orange-light);
+      font-size: 17px; font-weight: 800; letter-spacing: -.5px;
+    }
+    .personnel-name {
+      color: var(--navy); font-size: 11px; font-weight: 800;
+      line-height: 1.55; min-height: 35px;
+      display: flex; align-items: center; justify-content: center;
+      overflow-wrap: anywhere;
+    }
+    .personnel-status {
+      display: inline-block; margin-top: 9px;
+      padding: 5px 8px; border-radius: 30px;
+      background: #fff2e9; color: #b95720;
+      font-size: 8px; line-height: 1.3;
+      font-weight: 800; letter-spacing: .35px;
+    }
+    .personnel-empty {
+      grid-column: 1 / -1; padding: 35px 20px;
+      text-align: center; background: var(--white);
+      border: 1px dashed #ccd4df; border-radius: 14px;
+      color: var(--muted); font-size: 12px;
+    }
+    @media(max-width: 850px) {
+      .personnel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media(max-width: 560px) {
+      .personnel-stats { gap: 8px; }
+      .personnel-stat { padding: 15px 10px; }
+      .personnel-stat strong { font-size: 24px; }
+      .personnel-stat span { font-size: 8px; letter-spacing: .5px; }
+      .personnel-toolbar { align-items: stretch; }
+      .personnel-search { max-width: none; flex-basis: 100%; }
+      .personnel-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .personnel-tab { padding: 10px 7px; font-size: 10px; }
+      .personnel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .personnel-card { padding: 17px 10px; }
+      .personnel-avatar { width: 57px; height: 57px; }
+      .personnel-name { font-size: 10px; }
+    }
+
     /* RESPONSIVE */
     @media(max-width: 850px) {
       .nav-links {
@@ -345,6 +462,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="#home">Beranda</a>
         <a href="#profil">Profil</a>
+        <a href="#personel">Personel</a>
         <a href="#layanan">Ruang Lingkup</a>
         <a href="#aktivitas">Aktivitas</a>
         <a href="#galeri">Galeri</a>
@@ -406,10 +524,45 @@
       </div>
     </section>
 
+
+
+    <section class="personnel-section" id="personel">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">02 — Profil Personel</div>
+          <h2 class="section-title">Mengenal personel PPSU Cikoko.</h2>
+          <p class="section-desc">
+            Direktori personel PPSU Kelurahan Cikoko sebagai bagian dari
+            dokumentasi dan informasi pelayanan lingkungan.
+          </p>
+        </div>
+
+        <div class="personnel-stats" aria-label="Ringkasan jumlah personel">
+          <div class="personnel-stat"><strong>44</strong><span>Total Personel</span></div>
+          <div class="personnel-stat"><strong>13</strong><span>PPPK Paruh Waktu</span></div>
+          <div class="personnel-stat"><strong>31</strong><span>PJLP</span></div>
+        </div>
+
+        <div class="personnel-toolbar">
+          <div class="personnel-tabs" role="group" aria-label="Filter kategori personel">
+            <button class="personnel-tab active" type="button" data-personnel-filter="semua" aria-pressed="true">Semua</button>
+            <button class="personnel-tab" type="button" data-personnel-filter="pppk" aria-pressed="false">PPPK</button>
+            <button class="personnel-tab" type="button" data-personnel-filter="pjlp" aria-pressed="false">PJLP</button>
+          </div>
+          <label class="personnel-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="personnelSearch" type="search" placeholder="Cari nama personel..." autocomplete="off" aria-label="Cari nama personel">
+          </label>
+        </div>
+        <p class="personnel-result" id="personnelResult" aria-live="polite">Menampilkan 44 personel</p>
+        <div class="personnel-grid" id="personnelGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section class="services" id="layanan">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">02 — Ruang Lingkup</div>
+          <div class="section-label">03 — Ruang Lingkup</div>
           <h2 class="section-title">Satu gerakan, berbagai kontribusi.</h2>
           <p class="section-desc">
             Mengenal berbagai ruang lingkup kegiatan PPSU melalui
@@ -455,7 +608,7 @@
     <section id="aktivitas">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">03 — Aktivitas Terkini</div>
+          <div class="section-label">04 — Aktivitas Terkini</div>
           <h2 class="section-title">Cerita di balik setiap aksi.</h2>
           <p class="section-desc">
             Dokumentasi kegiatan akan ditampilkan di sini setelah
@@ -503,7 +656,7 @@
     <section class="gallery" id="galeri">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">04 — Media Gallery</div>
+          <div class="section-label">05 — Media Gallery</div>
           <h2 class="section-title">Visualisasi aksi dan kontribusi.</h2>
           <p class="section-desc">
             Galeri dokumentasi foto dan video kegiatan PPSU Kelurahan Cikoko.
@@ -531,7 +684,7 @@
 <section id="kontak">
   <div class="container">
     <div class="section-head">
-      <div class="section-label">05 — SOCIAL MEDIA HUB</div>
+      <div class="section-label">06 — SOCIAL MEDIA HUB</div>
       <h2 class="section-title">Stay Connected.</h2>
       <p class="section-desc">
         Ikuti informasi dan dokumentasi kegiatan Kelurahan Cikoko
@@ -568,7 +721,7 @@
 <section id="digital-services" class="services">
   <div class="container">
     <div class="section-head">
-      <div class="section-label">06 — DIGITAL SERVICE HUB</div>
+      <div class="section-label">07 — DIGITAL SERVICE HUB</div>
       <h2 class="section-title">Digital Access.</h2>
       <p class="section-desc">
         Akses aplikasi digital Kelurahan Cikoko.
@@ -623,6 +776,106 @@
   </footer>
 
   <script>
+
+
+    // Public directory data: names and employment categories only.
+    // Internal personnel identifiers are intentionally not included.
+    const personnelData = [
+      { name: 'ABDUL ROHMAN', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'AGUS SANTOSO', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'ILHAM AGUS FAISAL', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'IRWAN SYAH', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'MAULANA MALIK', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'MELLY PUSPITONINGRUM', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'MELLYDA SARI DAULAY', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'MUHAMMAD RIFKI', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'MURYANA', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'NUR APRIYATNO', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'NURUL HAKIM', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'SULAIMAN', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'USEP DADAN', category: 'pppk', status: 'PPPK Paruh Waktu' },
+      { name: 'SARJI', category: 'pjlp', status: 'PJLP' },
+      { name: 'AAN SUBHAN', category: 'pjlp', status: 'PJLP' },
+      { name: 'ABDUL SOMAD', category: 'pjlp', status: 'PJLP' },
+      { name: 'ADY DWI HARJANTO', category: 'pjlp', status: 'PJLP' },
+      { name: 'EDI WIBOWO', category: 'pjlp', status: 'PJLP' },
+      { name: 'HASANUDIN', category: 'pjlp', status: 'PJLP' },
+      { name: 'MARGIYONO', category: 'pjlp', status: 'PJLP' },
+      { name: 'MUHAMMAD SHALAHUDIN', category: 'pjlp', status: 'PJLP' },
+      { name: 'KHAERUL FIKRI', category: 'pjlp', status: 'PJLP' },
+      { name: 'GERYANTO', category: 'pjlp', status: 'PJLP' },
+      { name: 'ACHMAD SAUQIE', category: 'pjlp', status: 'PJLP' },
+      { name: 'EDIWIN DWI EFFENDI', category: 'pjlp', status: 'PJLP' },
+      { name: 'M.FAISAL', category: 'pjlp', status: 'PJLP' },
+      { name: 'REFLI', category: 'pjlp', status: 'PJLP' },
+      { name: 'ZULFAHMI', category: 'pjlp', status: 'PJLP' },
+      { name: 'RAHMAT HIDAYAT', category: 'pjlp', status: 'PJLP' },
+      { name: 'SUWARTO', category: 'pjlp', status: 'PJLP' },
+      { name: 'MUHAMAD ANDI', category: 'pjlp', status: 'PJLP' },
+      { name: 'WAWAN SETIAWAN', category: 'pjlp', status: 'PJLP' },
+      { name: 'WAHYU HIDAYAT', category: 'pjlp', status: 'PJLP' },
+      { name: 'AHMAD MAULANA', category: 'pjlp', status: 'PJLP' },
+      { name: 'AMI DALO', category: 'pjlp', status: 'PJLP' },
+      { name: 'ERA KUSPARWATI', category: 'pjlp', status: 'PJLP' },
+      { name: 'MUHAMMAD HAIKHAEL', category: 'pjlp', status: 'PJLP' },
+      { name: 'ASRUL FAUZI', category: 'pjlp', status: 'PJLP' },
+      { name: 'BASKARA NIRWANA', category: 'pjlp', status: 'PJLP' },
+      { name: 'DIMAS ICHSAN ASHARI', category: 'pjlp', status: 'PJLP' },
+      { name: 'AWAL LUDDIN', category: 'pjlp', status: 'PJLP' },
+      { name: 'AGUS KURNIAWAN', category: 'pjlp', status: 'PJLP' },
+      { name: 'ASMAWI RAHMAN', category: 'pjlp', status: 'PJLP' },
+      { name: 'NURHASAN', category: 'pjlp', status: 'PJLP' }
+    ];
+
+    const personnelGrid = document.getElementById('personnelGrid');
+    const personnelSearch = document.getElementById('personnelSearch');
+    const personnelResult = document.getElementById('personnelResult');
+    const personnelFilterButtons = document.querySelectorAll('[data-personnel-filter]');
+    let activePersonnelFilter = 'semua';
+
+    function getInitials(name) {
+      return name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('');
+    }
+
+    function renderPersonnel() {
+      const query = personnelSearch.value.trim().toLocaleLowerCase('id');
+      const filtered = personnelData.filter(person => {
+        const matchesCategory = activePersonnelFilter === 'semua' || person.category === activePersonnelFilter;
+        const matchesName = person.name.toLocaleLowerCase('id').includes(query);
+        return matchesCategory && matchesName;
+      });
+
+      personnelResult.textContent = `Menampilkan ${filtered.length} dari ${personnelData.length} personel`;
+
+      if (!filtered.length) {
+        personnelGrid.innerHTML = '<div class="personnel-empty">Nama personel tidak ditemukan. Coba kata kunci lain.</div>';
+        return;
+      }
+
+      personnelGrid.innerHTML = filtered.map(person => `
+        <article class="personnel-card">
+          <div class="personnel-avatar" aria-hidden="true">${getInitials(person.name)}</div>
+          <h3 class="personnel-name">${person.name}</h3>
+          <span class="personnel-status">${person.status}</span>
+        </article>
+      `).join('');
+    }
+
+    personnelFilterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        activePersonnelFilter = button.dataset.personnelFilter;
+        personnelFilterButtons.forEach(item => {
+          const isActive = item === button;
+          item.classList.toggle('active', isActive);
+          item.setAttribute('aria-pressed', String(isActive));
+        });
+        renderPersonnel();
+      });
+    });
+
+    personnelSearch.addEventListener('input', renderPersonnel);
+    renderPersonnel();
+
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
 
