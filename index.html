@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d32">
+  <meta name="description" content="CIKOKO BERGERAK — PPSU Digital Center. Informasi, dokumentasi, dan inovasi pelayanan lingkungan Kelurahan Cikoko, Kecamatan Pancoran.">
+  <title>CIKOKO BERGERAK — PPSU Digital Center</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #101d32;
+      --navy-light: #1b2d48;
+      --orange: #f07832;
+      --orange-light: #ff9b59;
+      --ink: #182337;
+      --muted: #718096;
+      --paper: #f5f7fa;
+      --white: #ffffff;
+      --line: #e7ebf0;
+      --radius: 20px;
+      --shadow: 0 16px 50px rgba(16,29,50,.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .container { width: min(1160px, 90%); margin: auto; }
+
+    /* NAVIGATION */
+    .navbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 43px; height: 43px;
+      display: grid; place-items: center;
+      border-radius: 13px;
+      background: var(--navy);
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -1px;
+      border-bottom: 3px solid var(--orange);
+    }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: -.4px; }
+    .brand-sub { display: block; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: 1.3px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a { font-size: 12px; font-weight: 700; color: #536176; transition: .2s; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta {
+      background: var(--navy); color: white !important;
+      padding: 11px 17px; border-radius: 9px;
+    }
+    .menu-toggle {
+      display: none; background: none; border: 0;
+      color: var(--navy); font-size: 25px; cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0 85px;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      width: 600px; height: 600px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 50%;
+      right: -150px; top: -270px;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.025),
+                  0 0 0 110px rgba(255,255,255,.02);
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 360px; height: 360px;
+      background: var(--orange);
+      filter: blur(160px);
+      opacity: .18;
+      right: 10%; bottom: -220px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 65px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--orange-light);
+      font-size: 10px; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .eyebrow:before { content: ""; width: 25px; height: 2px; background: var(--orange); }
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.08; letter-spacing: -4px;
+      font-weight: 800; max-width: 670px;
+    }
+    .hero h1 span { color: var(--orange-light); }
+    .hero-desc {
+      color: #c2ccda; font-size: 14px;
+      max-width: 510px; margin: 25px 0 30px;
+      line-height: 1.9;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 21px; border-radius: 9px;
+      font-size: 12px; font-weight: 800; transition: .25s;
+    }
+    .btn-primary { background: var(--orange); color: white; }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-3px); }
+    .btn-outline { border: 1px solid #56647a; color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,.08); }
+
+    .hero-visual {
+      min-height: 370px;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .visual-frame {
+      width: 100%; height: 340px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 24px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.015)),
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.045) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.045) 40px);
+      display: flex; flex-direction: column;
+      justify-content: space-between; padding: 25px;
+      overflow: hidden;
+    }
+    .visual-top { display: flex; justify-content: space-between; align-items: center; }
+    .visual-tag {
+      background: rgba(240,120,50,.15); color: #ffad79;
+      border: 1px solid rgba(240,120,50,.3);
+      padding: 7px 11px; border-radius: 30px;
+      font-size: 9px; font-weight: 800; letter-spacing: 1px;
+    }
+    .visual-number { font-size: 10px; color: #9cabc0; letter-spacing: 2px; }
+    .visual-center { text-align: center; }
+    .visual-symbol {
+      width: 115px; height: 115px; margin: auto;
+      display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 50%;
+      box-shadow: 0 0 0 17px rgba(255,255,255,.035);
+      font-size: 43px; color: var(--orange-light);
+    }
+    .visual-center h3 { margin-top: 28px; font-size: 19px; letter-spacing: 2px; }
+    .visual-center p { color: #aebbd0; font-size: 10px; letter-spacing: 2px; margin-top: 5px; }
+    .visual-bottom { display: flex; justify-content: space-between; color: #aebbd0; font-size: 9px; letter-spacing: 1px; }
+
+    /* SECTION */
+    section { padding: 88px 0; }
+    .section-head { max-width: 620px; margin-bottom: 36px; }
+    .section-label {
+      color: var(--orange); font-size: 10px;
+      font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: clamp(27px, 4vw, 40px);
+      line-height: 1.25; letter-spacing: -1.5px;
+      color: var(--navy); margin: 10px 0 13px;
+    }
+    .section-desc { font-size: 13px; color: var(--muted); line-height: 1.9; }
+
+    /* INTRO */
+    .intro-grid {
+      display: grid; grid-template-columns: .8fr 1.2fr;
+      gap: 65px; align-items: start;
+    }
+    .intro-accent {
+      background: var(--paper); padding: 30px;
+      border-radius: var(--radius); border-left: 4px solid var(--orange);
+    }
+    .intro-accent strong { color: var(--navy); font-size: 19px; line-height: 1.5; }
+    .intro-accent p { color: var(--muted); font-size: 12px; margin-top: 12px; }
+
+    /* SERVICES */
+    .services { background: var(--paper); }
+    .service-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px;
+    }
+    .service-card {
+      background: white; border: 1px solid var(--line);
+      border-radius: 16px; padding: 26px;
+      transition: .25s;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .service-icon {
+      width: 45px; height: 45px; display: grid;
+      place-items: center; background: #fff0e7;
+      color: var(--orange); border-radius: 12px;
+      font-size: 20px; margin-bottom: 20px;
+    }
+    .service-card h3 { font-size: 15px; color: var(--navy); margin-bottom: 9px; }
+    .service-card p { font-size: 11px; color: var(--muted); line-height: 1.8; }
+
+    /* ACTIVITY */
+    .activity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .activity-card {
+      border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; background: white;
+    }
+    .activity-image {
+      height: 175px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #182b46, #304663);
+      color: rgba(255,255,255,.75); font-size: 11px;
+      text-align: center; padding: 20px;
+    }
+    .activity-image span { font-size: 31px; display: block; margin-bottom: 9px; }
+    .activity-content { padding: 21px; }
+    .activity-tag {
+      color: var(--orange); font-size: 9px;
+      font-weight: 800; letter-spacing: 1.2px;
+    }
+    .activity-content h3 { font-size: 14px; color: var(--navy); margin: 9px 0; }
+    .activity-content p { font-size: 11px; color: var(--muted); line-height: 1.8; }
+
+    /* GALLERY */
+    .gallery { background: var(--navy); color: white; }
+    .gallery .section-title { color: white; }
+    .gallery .section-desc { color: #afbdd0; }
+    .gallery-grid { display: grid; grid-template-columns: 1.3fr .7fr .7fr; gap: 14px; }
+    .gallery-item {
+      min-height: 220px; border-radius: 15px;
+      background: linear-gradient(145deg, #263d5c, #17273e);
+      border: 1px solid rgba(255,255,255,.1);
+      display: flex; flex-direction: column;
+      justify-content: end; padding: 20px;
+    }
+    .gallery-item strong { font-size: 13px; }
+    .gallery-item span { font-size: 10px; color: #b7c4d5; margin-top: 4px; }
+
+    /* SOCIAL */
+    .social-box {
+      background: var(--paper); border-radius: 22px;
+      padding: 42px; display: flex;
+      justify-content: space-between; align-items: center; gap: 25px;
+    }
+    .social-box h3 { font-size: 23px; color: var(--navy); }
+    .social-box p { color: var(--muted); font-size: 12px; margin-top: 7px; }
+    .social-note { color: var(--orange); font-size: 10px; font-weight: 800; }
+
+    /* FOOTER */
+    footer { background: #0b1526; color: white; padding: 48px 0 25px; }
+    .footer-main {
+      display: flex; justify-content: space-between;
+      gap: 30px; padding-bottom: 35px;
+    }
+    .footer-brand p { color: #9ba9bc; font-size: 11px; max-width: 330px; margin-top: 13px; }
+    .footer-info { text-align: right; color: #b1bdcd; font-size: 11px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 20px; display: flex;
+      justify-content: space-between; gap: 15px;
+      color: #8291a6; font-size: 9px;
+    }
+    .prototype-note { color: #ffb27e; }
+
+    /* RESPONSIVE */
+    @media(max-width: 850px) {
+      .nav-links {
+        display: none; position: absolute;
+        top: 78px; left: 0; right: 0;
+        background: white; padding: 22px 5%;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: stretch; gap: 18px;
+      }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero { padding: 75px 0 55px; }
+      .hero-visual { min-height: 310px; }
+      .visual-frame { height: 300px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 25px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-column: span 2; }
+    }
+    @media(max-width: 560px) {
+      .hero h1 { letter-spacing: -2px; }
+      section { padding: 65px 0; }
+      .service-grid, .activity-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: auto; }
+      .gallery-item { min-height: 170px; }
+      .social-box { padding: 27px; flex-direction: column; align-items: start; }
+      .footer-main, .footer-bottom { flex-direction: column; }
+      .footer-info { text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-mark">CK</div>
+        <div>
+          <div class="brand-name">CIKOKO BERGERAK</div>
+          <span class="brand-sub">PPSU DIGITAL CENTER</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Beranda</a>
+        <a href="#profil">Profil</a>
+        <a href="#layanan">Ruang Lingkup</a>
+        <a href="#aktivitas">Aktivitas</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#kontak" class="nav-cta">Informasi ↗</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">PUBLIC SERVICE · COMMUNITY · ACTION</div>
+          <h1>Hadir.<br>Bergerak.<br><span>Berdampak.</span></h1>
+          <p class="hero-desc">
+            Mengenal lebih dekat aktivitas, kontribusi, dan semangat
+            pelayanan lingkungan PPSU di wilayah Kelurahan Cikoko,
+            Kecamatan Pancoran, Jakarta Selatan.
+          </p>
+          <div class="hero-actions">
+            <a href="#aktivitas" class="btn btn-primary">Jelajahi Aktivitas ↗</a>
+            <a href="#profil" class="btn btn-outline">Tentang PPSU</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-frame">
+            <div class="visual-top">
+              <span class="visual-tag">DIGITAL INITIATIVE</span>
+              <span class="visual-number">01 / CIKOKO</span>
+            </div>
+            <div class="visual-center">
+              <div class="visual-symbol">✳</div>
+              <h3>CIKOKO BERGERAK</h3>
+              <p>ONE COMMUNITY · ONE PURPOSE</p>
+            </div>
+            <div class="visual-bottom">
+              <span>JAKARTA SELATAN</span>
+              <span>EST. DIGITAL PROJECT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profil">
+      <div class="container intro-grid">
+        <div class="section-head">
+          <div class="section-label">01 — Tentang Kami</div>
+          <h2 class="section-title">Membangun lingkungan, melalui aksi nyata.</h2>
+          <p class="section-desc">
+            Ruang informasi digital untuk mengenal peran dan aktivitas
+            PPSU dalam mendukung kebersihan, ketertiban, serta kualitas
+            lingkungan perkotaan.
+          </p>
+        </div>
+        <div class="intro-accent">
+          <strong>Pelayanan lingkungan bukan hanya tentang pekerjaan. Ini tentang kepedulian, konsistensi, dan kontribusi bagi masyarakat.</strong>
+          <p>
+            CIKOKO BERGERAK merupakan konsep platform informasi dan
+            dokumentasi digital yang dikembangkan sebagai proyek
+            percontohan inovasi publikasi PPSU Kelurahan Cikoko.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="layanan">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">02 — Ruang Lingkup</div>
+          <h2 class="section-title">Satu gerakan, berbagai kontribusi.</h2>
+          <p class="section-desc">
+            Mengenal berbagai ruang lingkup kegiatan PPSU melalui
+            informasi yang mudah dipahami masyarakat.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon">✳</div>
+            <h3>Kebersihan Lingkungan</h3>
+            <p>Dokumentasi kegiatan kebersihan dan pemeliharaan lingkungan wilayah.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">⌁</div>
+            <h3>Penanganan Saluran</h3>
+            <p>Informasi kegiatan pemeliharaan saluran dan kebersihan drainase.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">⌂</div>
+            <h3>Penataan Wilayah</h3>
+            <p>Dokumentasi dukungan penataan dan pemeliharaan fasilitas lingkungan.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">↗</div>
+            <h3>Respons Lingkungan</h3>
+            <p>Informasi kegiatan penanganan permasalahan lingkungan sesuai tugas dan kewenangan.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">◎</div>
+            <h3>Kolaborasi Masyarakat</h3>
+            <p>Ruang dokumentasi sinergi kegiatan bersama warga dan unsur wilayah.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">▤</div>
+            <h3>Informasi Publik</h3>
+            <p>Penyajian dokumentasi dan informasi kegiatan secara tertata dan informatif.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="aktivitas">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">03 — Aktivitas Terkini</div>
+          <h2 class="section-title">Cerita di balik setiap aksi.</h2>
+          <p class="section-desc">
+            Dokumentasi kegiatan akan ditampilkan di sini setelah
+            tersedia dan mendapatkan persetujuan publikasi.
+          </p>
+        </div>
+
+        <div class="activity-grid">
+          <article class="activity-card">
+            <div class="activity-image">
+              <div><span>▧</span>AREA DOKUMENTASI 01</div>
+            </div>
+            <div class="activity-content">
+              <div class="activity-tag">DOKUMENTASI KEGIATAN</div>
+              <h3>Kegiatan Kebersihan Lingkungan</h3>
+              <p>Ruang untuk menampilkan foto, tanggal, lokasi umum, dan deskripsi kegiatan terverifikasi.</p>
+            </div>
+          </article>
+
+          <article class="activity-card">
+            <div class="activity-image">
+              <div><span>▧</span>AREA DOKUMENTASI 02</div>
+            </div>
+            <div class="activity-content">
+              <div class="activity-tag">DOKUMENTASI KEGIATAN</div>
+              <h3>Pemeliharaan Fasilitas Wilayah</h3>
+              <p>Ruang untuk menampilkan informasi kegiatan pemeliharaan fasilitas lingkungan.</p>
+            </div>
+          </article>
+
+          <article class="activity-card">
+            <div class="activity-image">
+              <div><span>▧</span>AREA DOKUMENTASI 03</div>
+            </div>
+            <div class="activity-content">
+              <div class="activity-tag">DOKUMENTASI KEGIATAN</div>
+              <h3>Kolaborasi dan Aksi Lingkungan</h3>
+              <p>Ruang untuk menampilkan dokumentasi kegiatan kolaborasi bersama masyarakat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="galeri">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">04 — Media Gallery</div>
+          <h2 class="section-title">Visualisasi aksi dan kontribusi.</h2>
+          <p class="section-desc">
+            Galeri dokumentasi foto dan video kegiatan PPSU Kelurahan Cikoko.
+            Konten aktual akan ditambahkan setelah proses kurasi.
+          </p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <strong>FIELD DOCUMENTATION</strong>
+            <span>Dokumentasi kegiatan lapangan</span>
+          </div>
+          <div class="gallery-item">
+            <strong>COMMUNITY ACTION</strong>
+            <span>Kolaborasi lingkungan</span>
+          </div>
+          <div class="gallery-item">
+            <strong>DAILY MOMENTS</strong>
+            <span>Aktivitas keseharian</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="container">
+        <div class="social-box">
+          <div>
+            <div class="section-label">05 — Connect With Us</div>
+            <h3>Terhubung melalui informasi.</h3>
+            <p>Kanal media sosial dan informasi resmi akan ditambahkan setelah diverifikasi.</p>
+          </div>
+          <div class="social-note">COMING SOON · SOCIAL MEDIA HUB</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            <div class="brand-mark">CK</div>
+            <div>
+              <div class="brand-name">CIKOKO BERGERAK</div>
+              <span class="brand-sub">PPSU DIGITAL CENTER</span>
+            </div>
+          </a>
+          <p>
+            Inisiatif pengembangan platform informasi dan dokumentasi
+            digital untuk kegiatan PPSU di wilayah Kelurahan Cikoko.
+          </p>
+        </div>
+        <div class="footer-info">
+          <strong>LOKASI</strong><br>
+          Kelurahan Cikoko<br>
+          Kecamatan Pancoran<br>
+          Jakarta Selatan, DKI Jakarta
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CIKOKO BERGERAK · DIGITAL INITIATIVE</span>
+        <span class="prototype-note">PROTOTYPE — BELUM MENJADI WEBSITE RESMI PEMERINTAH</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      menuToggle.textContent =
+        navLinks.classList.contains('active') ? '×' : '☰';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuToggle.textContent = '☰';
+      });
+    });
+  </script>
+
+</body>
+</html>
